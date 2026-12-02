@@ -50,6 +50,8 @@ def main(count: int, refresh: bool = False, only: list = None):
     else:
         todo = [s for s in queue if refresh or s not in already][:count]
     print(f"Preparing {len(todo)} video(s): {', '.join(todo)}")
+    if not todo:  # the page already has every queued video: nothing to do is not a failed run
+        return
 
     done, failed = [], []
     # Each video gets its posting order from its place in the queue; the page
