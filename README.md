@@ -2,8 +2,8 @@
 
 Chaîne 100% automatisée pour `@funnycutedogs` : sourcing des clips, narration,
 montage et publication sur YouTube + Instagram (Reels), sans intervention
-manuelle. Entièrement gratuit (GitHub Actions + FFmpeg + Pexels API + Edge TTS
-+ YouTube Data API v3 + Instagram Graph API + Cloudflare R2).
+manuelle (TikTok : vidéos et légendes préparées, publication à la main). Entièrement gratuit
+(GitHub Actions + FFmpeg + Pexels API + Kokoro/Edge TTS + YouTube Data API v3 + Instagram Graph API + Cloudflare R2).
 
 ## Setup initial (une seule fois)
 
@@ -48,7 +48,8 @@ Le workflow produit systématiquement deux formats, tous les deux en HD minimum
 
 Étapes :
 1. télécharge des clips HD libres de droits depuis Pexels (mots-clés du `meta.json`)
-2. génère la narration à partir du `script` (voix neuronale gratuite Edge TTS)
+2. génère la narration à partir du `script` : Kokoro (`am_michael`, poids Apache 2.0, local) avec
+   `TTS_ENGINE=kokoro`, puis Edge TTS, puis gTTS en secours (voir `scripts/generate_narration.py`)
 3. assemble la vidéo longue avec FFmpeg (clips normalisés en 1080p + narration + watermark)
 4. la publie sur YouTube (vidéo longue)
 5. découpe le Short vertical 9:16 à partir de la vidéo longue
@@ -72,18 +73,21 @@ rythme de publication.
 ## Shorts/Reels quotidiens (reach + monétisation)
 
 En plus des vidéos longues 3×/semaine, `videos/shorts_queue.txt` alimente un
-second pipeline, **"Daily shorts publish"**, qui tourne **tous les jours** à
-15h UTC. Chaque entrée est un dossier `videos/short-<sujet>/meta.json` (même
+second pipeline, **"Daily shorts publish"**, qui tourne **une fois par jour**
+(cron 09h UTC, publication réelle vers 14h UTC). Chaque entrée est un dossier `videos/short-<sujet>/meta.json` (même
 structure que les vidéos longues, sans `numClips` élevé — 4 clips suffisent
 pour un format court) : le pipeline source les clips, génère la narration,
 assemble directement un Short vertical HD (`scripts/assemble_short.py`, ≤58s)
 et le publie sur YouTube Shorts + Instagram Reels.
 
-Publier des Shorts tous les jours est le levier le plus rapide pour la portée
-et pour la monétisation YouTube : le seuil alternatif du programme partenaire
-(10M vues Shorts sur 90 jours) est bien plus accessible via du volume
-quotidien que via des vidéos longues, qui restent à 3×/semaine pour préserver
-leur qualité.
+Cadence réduite de 2 à 1 Short par jour (nov. 2026) : à ~190 vues/28 jours pour toute la chaîne,
+le volume ne produit pas de portée, et YouTube limite la monétisation des contenus répétitifs
+produits en masse. Le seuil de 10M vues Shorts n'est pas un objectif réaliste ; les conditions
+classiques (1 000 abonnés + 4 000 h publiques) non plus à court terme.
+
+Avant chaque publication, `scripts/check_meta.py` bloque le run si le `meta.json` est incomplet
+(titre/description/script, mention d'affiliation, label `#aigenerated` pour les vidéos IA,
+`own_clips/` présent pour la série Rex). Tests : `python -m unittest tests.test_check_meta`.
 
 ## Watermark de chaîne (optionnel)
 
