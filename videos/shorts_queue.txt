@@ -1,3 +1,9 @@
+short-q-dog-sleep-at-feet
+short-q-dog-prefer-one-person
+short-q-dog-climb-on-me
+short-q-dog-move-away-from-me
+short-q-dog-walk-in-front
+short-q-dog-sleep-with-me
 short-dog-passenger-seat
 short-dog-work-from-home
 short-dog-welcome-home-parade
