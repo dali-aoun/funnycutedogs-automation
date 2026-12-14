@@ -1,6 +1,8 @@
 short-rex-sapin
 short-rex-cadeau
 short-rex-bonnet
+short-rex-jouet
+short-rex-neige
 short-q-dog-climb-on-me
 short-q-dog-move-away-from-me
 short-q-dog-walk-in-front
@@ -11,6 +13,8 @@ short-dog-welcome-home-parade
 short-q-dog-sit-on-feet
 short-dog-five-more-minutes
 short-dog-sweater-pride
+short-rex-feux
+short-rex-minuit
 short-dog-baby-voice
 short-q-dog-look-away
 short-dog-squirrel-detected
