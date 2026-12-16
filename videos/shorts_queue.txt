@@ -1,4 +1,3 @@
-short-rex-cadeau
 short-rex-bonnet
 short-rex-jouet
 short-rex-neige
