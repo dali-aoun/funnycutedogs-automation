@@ -55,7 +55,7 @@
 </head>
 <body>
 <main>
-  <a class="back" href="/">&larr; funnycutedogs.com</a>
+  <a class="back" id="back" href="/">&larr; funnycutedogs.com</a>
   <h1>Vidéos pour TikTok</h1>
   <p class="updated">Chaque Short publié apparaît ici avec sa légende, prêt à envoyer depuis TikTok Studio.</p>
 
@@ -137,7 +137,11 @@
     b1.addEventListener("click", function () { copy(item.caption, b1, "Copier la légende"); });
     var b2 = el("button", "btn", "Hashtags"); b2.type = "button";
     b2.addEventListener("click", function () { copy(item.hashtags, b2, "Hashtags"); });
-    a.appendChild(dl); a.appendChild(b1); a.appendChild(b2);
+    var b3 = el("button", "btn", "Copier le lien"); b3.type = "button";
+    b3.addEventListener("click", function () {
+      copy(location.origin + "/tiktok/?v=" + encodeURIComponent(item.slug), b3, "Copier le lien");
+    });
+    a.appendChild(dl); a.appendChild(b1); a.appendChild(b2); a.appendChild(b3);
     m.appendChild(a);
 
     var lab = el("label", "check");
@@ -161,6 +165,25 @@
     var shown = items.filter(function (i) {
       return filter === "all" || (filter === "done" ? !!done[i.slug] : !done[i.slug]);
     });
+    // Single-video link: /tiktok/?v=<slug>, or ?v=next for the next one to post.
+    var want = new URLSearchParams(location.search).get("v");
+    if (want) {
+      var pool = items.slice().sort(function (a, b) { return a._seq - b._seq; });
+      var one = want === "next"
+        ? pool.filter(function (i) { return !done[i.slug]; })[0]
+        : pool.filter(function (i) { return i.slug === want; })[0];
+      shown = one ? [one] : [];
+      var back = document.getElementById("back");
+      back.href = "/tiktok/"; back.textContent = "\u2190 Toutes les vidéos";
+      document.querySelector(".bar").style.display = "none";
+      document.querySelector(".steps").style.display = "none";
+      document.getElementById("count").textContent = "";
+      var empty1 = document.getElementById("empty");
+      empty1.hidden = shown.length > 0;
+      if (!shown.length) empty1.textContent = "Vidéo introuvable.";
+      shown.forEach(function (i) { list.appendChild(card(i)); });
+      return;
+    }
     // "À faire": lowest seq first = the next video to post. Other views keep the list order.
     if (filter === "todo") shown = shown.slice().sort(function (a, b) { return a._seq - b._seq; });
     shown.forEach(function (i) { list.appendChild(card(i)); });
